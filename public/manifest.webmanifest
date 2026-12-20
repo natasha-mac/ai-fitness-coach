@@ -1,0 +1,23 @@
+{
+  "name": "Coach — personal AI fitness coach",
+  "short_name": "Coach",
+  "description": "Daily workout and meal plans that adapt to what you actually do.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff5fa",
+  "theme_color": "#fff5fa",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

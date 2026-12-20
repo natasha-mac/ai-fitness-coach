@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Theme follows the IST clock, not the device setting (client request
+   2026-07-22): light 08:00–21:00 IST, dark otherwise. The `.dark` class on
+   <html> is set by a no-flash inline script + ThemeController (see
+   app/layout.tsx and lib/theme.ts) — so dark: utilities are class-based too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* "Berry Bloom" palette (client pick — 2026-07-14): light-first and lively,
+   raspberry primary with a gold accent kept for the pops you tap (streaks).
+   Dark mode is a soft warm plum, not pitch-black. */
+:root {
+  color-scheme: light;
+  --background: #fff5fa;
+  --foreground: #2e1f2a;
+  --card: #ffffff;
+  --muted: #98879b;
+  --brand: #e84393;
+  --brand-soft: #fbddec;
+  --line: #f3dded;
+  --gold: #ffc63d;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #1b1419;
+  --foreground: #f7ecf2;
+  --card: #271c24;
+  --muted: #b4a2ae;
+  --brand: #ec4e9c;
+  --brand-soft: #43232f;
+  --line: #392a33;
+  --gold: #ffcf52;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-app);
+}
+
+/* Chunky "press me" game button: a solid bottom edge that squashes flat on
+   tap. Pair with a bg-* utility; disabled buttons don't press. */
+@utility btn-3d {
+  box-shadow: 0 4px 0 0 rgb(0 0 0 / 0.25);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+
+  &:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 0.25);
+  }
+}
+
+/* A tick/chip springing into place. */
+@utility animate-pop {
+  animation: pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Confetti pieces (Celebrate.tsx sets per-piece custom properties). */
+@utility animate-confetti {
+  animation: confetti-fall var(--confetti-duration, 1100ms) ease-in forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--confetti-x, 0px), var(--confetti-y, 240px))
+      rotate(var(--confetti-spin, 360deg));
+  }
+}
+
+/* "+10 XP" reward that floats up and fades on each logged action. */
+@utility animate-xpfly {
+  animation: xpfly 1000ms ease-out forwards;
+}
+
+@keyframes xpfly {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-confetti,
+  .animate-xpfly {
+    animation: none;
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* 16px inputs prevent iOS auto-zoom on focus. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
